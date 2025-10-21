@@ -132,7 +132,7 @@ class PrivyAuth:
         """
         url = f"{self.config.api_url}/api/v1/wallets"
 
-        logger.info(f"Creating wallet", extra={"chain_type": chain_type})
+        logger.info("Creating wallet", extra={"chain_type": chain_type})
 
         return make_api_request(
             method="POST",

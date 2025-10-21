@@ -149,7 +149,9 @@ def create_api_error(
         retry_after = None
         if response_body:
             retry_after = response_body.get("retry_after")
-        return PrivyRateLimitError(message, status_code, retry_after, response_body, request_id)
+        return PrivyRateLimitError(
+            message, status_code, retry_after=retry_after, response_body=response_body, request_id=request_id
+        )
     elif status_code >= 500:
         return PrivyServerError(message, status_code, response_body, request_id)
     else:

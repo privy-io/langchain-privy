@@ -1,7 +1,7 @@
 """Utility functions for Privy API interactions."""
 
 import logging
-from typing import Any, Callable, Optional
+from typing import Any
 
 import requests
 from tenacity import (
@@ -210,6 +210,7 @@ def make_api_request(
     except Exception as e:
         # Re-raise all Privy exceptions as-is (they're already properly typed)
         from langchain_privy.exceptions import PrivyError
+
         if isinstance(e, PrivyError):
             raise
         # Wrap unexpected exceptions

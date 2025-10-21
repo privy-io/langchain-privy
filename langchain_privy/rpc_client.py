@@ -99,7 +99,7 @@ class PrivyRPCClient:
             request_body["caip2"] = chain_config.caip2
 
         logger.info(
-            f"Executing RPC method",
+            "Executing RPC method",
             extra={
                 "wallet_id": wallet_id,
                 "method": method_str,
@@ -207,6 +207,7 @@ class PrivyRPCClient:
             method = RPCMethod.SOLANA_SIGN_MESSAGE
             # Solana requires base64 encoding
             import base64
+
             message_bytes = message.encode("utf-8")
             message_b64 = base64.b64encode(message_bytes).decode("utf-8")
             params = {"message": message_b64, "encoding": "base64"}
@@ -245,9 +246,7 @@ class PrivyRPCClient:
         return self.wallet_address
 
     def get_balance(
-        self,
-        chain: Chain | str = Chain.ETHEREUM,
-        asset: str = "eth"
+        self, chain: Chain | str = Chain.ETHEREUM, asset: str = "eth"
     ) -> dict[str, Any]:
         """Get wallet balance.
 
@@ -263,7 +262,8 @@ class PrivyRPCClient:
             PrivyNetworkError: If network error occurs
             ValueError: If chain doesn't support balance API
         """
-        chain_config = get_chain_config(chain)
+        # Validate chain exists
+        get_chain_config(chain)
 
         # Map chain enum values to balance API chain names
         # Balance API uses underscores and different naming conventions
@@ -296,7 +296,7 @@ class PrivyRPCClient:
         url = f"{self.config.api_url}/api/v1/wallets/{self.wallet_id}/balance"
 
         logger.info(
-            f"Getting wallet balance",
+            "Getting wallet balance",
             extra={"wallet_id": self.wallet_id, "chain": balance_api_chain, "asset": asset},
         )
 
@@ -341,7 +341,7 @@ class PrivyRPCClient:
                 "domain": domain,
                 "types": types,
                 "message": value,
-                "primary_type": list(types.keys())[0] if types else "EIP712Domain"
+                "primary_type": list(types.keys())[0] if types else "EIP712Domain",
             }
         }
 
