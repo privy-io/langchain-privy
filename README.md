@@ -57,6 +57,7 @@ That's it! No user management, no complex setup - just simple wallet operations 
 ### Multi-Chain Support
 
 The integration supports all chains available in Privy:
+
 - EVM chains: Ethereum, Base, Polygon, Arbitrum, Optimism, and more
 - Solana
 - Bitcoin (view-only operations)
@@ -137,23 +138,6 @@ tool.send_transaction(
 )
 ```
 
-### Custom RPC Methods
-
-```python
-# Execute custom RPC calls
-result = tool.execute_rpc(
-    wallet_id="wallet-id",
-    method="eth_call",
-    params={
-        "transaction": {
-            "to": "0x...",
-            "data": "0x..."
-        }
-    },
-    chain="ethereum"
-)
-```
-
 ## Configuration
 
 ### Environment Variables
@@ -201,6 +185,7 @@ python chat_agent.py
 ```
 
 The chat agent demonstrates:
+
 - Automatic wallet creation
 - Interactive conversation with tool calling
 - Natural language wallet operations
@@ -213,20 +198,20 @@ The chat agent demonstrates:
 ┌─────────────────────────────────────────────────────────────┐
 │                     LangChain Agent                         │
 │                                                             │
-│  ┌───────────────────────────────────────────────────────┐ │
-│  │            PrivyWalletTool (LangChain Tool)           │ │
-│  └───────────────────────────────────────────────────────┘ │
-│                            │                               │
-└────────────────────────────┼───────────────────────────────┘
+│  ┌───────────────────────────────────────────────────────┐  │
+│  │            PrivyWalletTool (LangChain Tool)           │  │
+│  └───────────────────────────────────────────────────────┘  │
+│                            │                                │
+└────────────────────────────┼────────────────────────────────┘
                              │
                              ▼
 ┌─────────────────────────────────────────────────────────────┐
 │                   langchain-privy                           │
 │                                                             │
-│  ┌─────────────┐  ┌──────────────┐  ┌──────────────────┐  │
-│  │   Auth      │  │  RPC Client  │  │  Chain Config    │  │
-│  │   Module    │  │              │  │                  │  │
-│  └─────────────┘  └──────────────┘  └──────────────────┘  │
+│  ┌─────────────┐  ┌──────────────┐  ┌──────────────────┐    │
+│  │   Auth      │  │  RPC Client  │  │  Chain Config    │    │
+│  │   Module    │  │              │  │                  │    │
+│  └─────────────┘  └──────────────┘  └──────────────────┘    │
 └────────────────────────────┬────────────────────────────────┘
                              │
                              ▼
@@ -239,14 +224,6 @@ The chat agent demonstrates:
 │  • Embedded Wallet Management                               │
 └─────────────────────────────────────────────────────────────┘
 ```
-
-## Security Best Practices
-
-1. **Never expose App Secrets** - Store them securely in environment variables
-2. **Use transaction policies** - Configure spending limits in your Privy dashboard
-3. **Implement user consent** - Always inform users before agents perform wallet operations
-4. **Monitor agent actions** - Log and review all wallet operations
-5. **Rate limiting** - Respect Privy API rate limits
 
 ## Development
 
@@ -298,7 +275,7 @@ MIT License - see [LICENSE](LICENSE) file for details.
 ## Support
 
 - **Documentation**: https://docs.privy.io
-- **Discord**: https://discord.gg/privy
+- **Slack**: https://privy-developers.slack.com
 - **Email**: support@privy.io
 
 ## Related Projects

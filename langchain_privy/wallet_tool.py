@@ -58,7 +58,9 @@ class CreateWalletInput(BaseModel):
     """Input for create_wallet operation."""
 
     chain: str = Field(
-        description="Blockchain chain type for the new wallet (e.g., 'ethereum', 'solana', 'bitcoin')"
+        description=(
+            "Blockchain chain type for the new wallet " "(e.g., 'ethereum', 'solana', 'bitcoin')"
+        )
     )
 
 
@@ -66,27 +68,25 @@ class WalletToolInput(BaseModel):
     """Input schema for PrivyWalletTool."""
 
     operation: str = Field(
-        description="Operation to perform: 'create_wallet', 'get_wallet_address', 'send_transaction', 'sign_message', or 'get_balance'"
+        description=(
+            "Operation to perform: 'create_wallet', 'get_wallet_address', "
+            "'send_transaction', 'sign_message', or 'get_balance'"
+        )
     )
     chain: str = Field(
-        default="ethereum",
-        description="Blockchain network (e.g., 'ethereum', 'base', 'solana')"
+        default="ethereum", description="Blockchain network (e.g., 'ethereum', 'base', 'solana')"
     )
     to: Optional[str] = Field(
-        default=None,
-        description="Recipient address for send_transaction operation"
+        default=None, description="Recipient address for send_transaction operation"
     )
     value: Optional[str] = Field(
-        default=None,
-        description="Amount to send in wei (for send_transaction)"
+        default=None, description="Amount to send in wei (for send_transaction)"
     )
     message: Optional[str] = Field(
-        default=None,
-        description="Message to sign (for sign_message operation)"
+        default=None, description="Message to sign (for sign_message operation)"
     )
     data: Optional[str] = Field(
-        default=None,
-        description="Transaction data (optional, for send_transaction)"
+        default=None, description="Transaction data (optional, for send_transaction)"
     )
 
 
@@ -205,7 +205,8 @@ class PrivyWalletTool(BaseTool):
         """Execute a wallet operation.
 
         Args:
-            operation: Operation to perform (create_wallet, get_wallet_address, send_transaction, etc.)
+            operation: Operation to perform (create_wallet, get_wallet_address,
+                send_transaction, etc.)
             **kwargs: Operation-specific parameters
 
         Returns:
@@ -269,7 +270,10 @@ class PrivyWalletTool(BaseTool):
             wallet = self._get_wallet_for_chain(chain)
             if not wallet:
                 chain_config = get_chain_config(chain)
-                return f"No {chain_config.chain_type} wallet found. Use create_wallet operation to create one."
+                return (
+                    f"No {chain_config.chain_type} wallet found. "
+                    "Use create_wallet operation to create one."
+                )
 
             return f"Wallet address: {wallet['address']}"
         except Exception as e:
@@ -288,12 +292,13 @@ class PrivyWalletTool(BaseTool):
             wallet = self._get_wallet_for_chain(chain)
             if not wallet:
                 chain_config = get_chain_config(chain)
-                return f"No {chain_config.chain_type} wallet found. Use create_wallet operation to create one."
+                return (
+                    f"No {chain_config.chain_type} wallet found. "
+                    "Use create_wallet operation to create one."
+                )
 
             rpc_client = PrivyRPCClient(
-                config=self.config,
-                wallet_id=wallet["id"],
-                wallet_address=wallet["address"]
+                config=self.config, wallet_id=wallet["id"], wallet_address=wallet["address"]
             )
 
             chain_enum = Chain(chain)
@@ -322,12 +327,13 @@ class PrivyWalletTool(BaseTool):
             wallet = self._get_wallet_for_chain(chain)
             if not wallet:
                 chain_config = get_chain_config(chain)
-                return f"No {chain_config.chain_type} wallet found. Use create_wallet operation to create one."
+                return (
+                    f"No {chain_config.chain_type} wallet found. "
+                    "Use create_wallet operation to create one."
+                )
 
             rpc_client = PrivyRPCClient(
-                config=self.config,
-                wallet_id=wallet["id"],
-                wallet_address=wallet["address"]
+                config=self.config, wallet_id=wallet["id"], wallet_address=wallet["address"]
             )
 
             chain_enum = Chain(chain)
@@ -344,12 +350,13 @@ class PrivyWalletTool(BaseTool):
             wallet = self._get_wallet_for_chain(chain)
             if not wallet:
                 chain_config = get_chain_config(chain)
-                return f"No {chain_config.chain_type} wallet found. Use create_wallet operation to create one."
+                return (
+                    f"No {chain_config.chain_type} wallet found. "
+                    "Use create_wallet operation to create one."
+                )
 
             rpc_client = PrivyRPCClient(
-                config=self.config,
-                wallet_id=wallet["id"],
-                wallet_address=wallet["address"]
+                config=self.config, wallet_id=wallet["id"], wallet_address=wallet["address"]
             )
 
             # Determine default asset based on chain
@@ -376,7 +383,7 @@ class PrivyWalletTool(BaseTool):
             display_values = balance_data.get("display_values", {})
 
             # Get human-readable value
-            display_value = display_values.get(asset, str(int(raw_value) / (10 ** decimals)))
+            display_value = display_values.get(asset, str(int(raw_value) / (10**decimals)))
 
             return f"Wallet balance on {chain}: {display_value} {asset.upper()}"
         except Exception as e:
@@ -401,19 +408,20 @@ class PrivyGetWalletAddressTool(BaseTool):
     """Specialized tool for getting wallet addresses."""
 
     name: str = "get_wallet_address"
-    description: str = (
-        "Get the wallet address. "
-        "Returns the blockchain address for this wallet."
-    )
+    description: str = "Get the wallet address. " "Returns the blockchain address for this wallet."
     args_schema: Type[BaseModel] = GetWalletAddressInput
 
     config: PrivyConfig = Field(exclude=True)
     wallet_id: str = Field(exclude=True)
     rpc_client: PrivyRPCClient = Field(exclude=True)
 
-    def __init__(self, config: PrivyConfig, wallet_id: str, wallet_address: Optional[str] = None, **kwargs):
+    def __init__(
+        self, config: PrivyConfig, wallet_id: str, wallet_address: Optional[str] = None, **kwargs
+    ):
         """Initialize the tool."""
-        rpc_client = PrivyRPCClient(config=config, wallet_id=wallet_id, wallet_address=wallet_address)
+        rpc_client = PrivyRPCClient(
+            config=config, wallet_id=wallet_id, wallet_address=wallet_address
+        )
         super().__init__(config=config, wallet_id=wallet_id, rpc_client=rpc_client, **kwargs)
 
     def _run(self, chain: str = "ethereum", **kwargs) -> str:
@@ -440,9 +448,13 @@ class PrivySendTransactionTool(BaseTool):
     wallet_id: str = Field(exclude=True)
     rpc_client: PrivyRPCClient = Field(exclude=True)
 
-    def __init__(self, config: PrivyConfig, wallet_id: str, wallet_address: Optional[str] = None, **kwargs):
+    def __init__(
+        self, config: PrivyConfig, wallet_id: str, wallet_address: Optional[str] = None, **kwargs
+    ):
         """Initialize the tool."""
-        rpc_client = PrivyRPCClient(config=config, wallet_id=wallet_id, wallet_address=wallet_address)
+        rpc_client = PrivyRPCClient(
+            config=config, wallet_id=wallet_id, wallet_address=wallet_address
+        )
         super().__init__(config=config, wallet_id=wallet_id, rpc_client=rpc_client, **kwargs)
 
     def _run(
@@ -465,18 +477,20 @@ class PrivySignMessageTool(BaseTool):
     """Specialized tool for signing messages."""
 
     name: str = "sign_message"
-    description: str = (
-        "Sign a message with the wallet for authentication or verification purposes."
-    )
+    description: str = "Sign a message with the wallet for authentication or verification purposes."
     args_schema: Type[BaseModel] = SignMessageInput
 
     config: PrivyConfig = Field(exclude=True)
     wallet_id: str = Field(exclude=True)
     rpc_client: PrivyRPCClient = Field(exclude=True)
 
-    def __init__(self, config: PrivyConfig, wallet_id: str, wallet_address: Optional[str] = None, **kwargs):
+    def __init__(
+        self, config: PrivyConfig, wallet_id: str, wallet_address: Optional[str] = None, **kwargs
+    ):
         """Initialize the tool."""
-        rpc_client = PrivyRPCClient(config=config, wallet_id=wallet_id, wallet_address=wallet_address)
+        rpc_client = PrivyRPCClient(
+            config=config, wallet_id=wallet_id, wallet_address=wallet_address
+        )
         super().__init__(config=config, wallet_id=wallet_id, rpc_client=rpc_client, **kwargs)
 
     def _run(self, message: str, chain: str = "ethereum", **kwargs) -> str:

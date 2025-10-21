@@ -2,12 +2,15 @@
 """Working agent example using LangChain with Privy wallets."""
 
 import os
+
 from dotenv import load_dotenv
 
 load_dotenv()
 
-from langchain_openai import ChatOpenAI
+# ruff: noqa: E402
 from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
+from langchain_openai import ChatOpenAI
+
 from langchain_privy import PrivyWalletTool
 
 
@@ -40,7 +43,8 @@ def main():
     print("   ✓ Ready!")
 
     # System message
-    system_msg = SystemMessage(content=f"""You are a helpful multi-chain wallet assistant.
+    system_msg = SystemMessage(
+        content=f"""You are a helpful multi-chain wallet assistant.
 You started with an Ethereum wallet at address: {tool.wallet_address}
 
 You can help users:
@@ -61,19 +65,23 @@ CRITICAL - Understanding Operations:
    - Use: operation="send_transaction", to="0x123...", value="1000000000000000000", chain="ethereum"
    - ALWAYS provide value as a decimal string in wei (1 ETH = 1000000000000000000 wei = 10^18 wei)
    - For Solana, use lamports (1 SOL = 1000000000 lamports = 10^9 lamports)
-   - Do NOT convert to hex - provide the decimal number as a string (e.g., "1000000000000000000" not "0xde0b6b3a7640000")
+   - Do NOT convert to hex - provide the decimal number as a string
+     (e.g., "1000000000000000000" not "0xde0b6b3a7640000")
 
-When users say "sign a transaction" or "send a transaction", they mean send_transaction operation with to/value parameters.
+When users say "sign a transaction" or "send a transaction", they mean send_transaction
+operation with to/value parameters.
 When users say "sign this message" or "sign for authentication", they mean sign_message operation.
 
 Important notes:
 - The SAME Solana wallet address works on mainnet ("solana"), devnet ("solana-devnet"), and testnet
-- Balance checking only works on: ethereum, base, polygon, solana, arbitrum, optimism, linea (and their testnets)
+- Balance checking only works on: ethereum, base, polygon, solana, arbitrum, optimism, linea
+  (and their testnets)
 - solana-devnet and bitcoin do NOT support balance checking
 - Available testnets: ethereum-sepolia, base-sepolia, polygon-amoy, arbitrum-sepolia, etc.
 
 When a user asks about a chain you don't have a wallet for, offer to create one.
-Be concise and friendly.""")
+Be concise and friendly."""
+    )
 
     print("\n" + "=" * 80)
     print("💬 Chat with your multi-chain wallet! (type 'exit' to quit)")
