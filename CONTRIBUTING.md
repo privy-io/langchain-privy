@@ -159,14 +159,123 @@ def test_get_wallet_address(self, mock_rpc_client):
 
 ## Commit Message Format
 
-We follow conventional commits format:
+We use [Conventional Commits](https://www.conventionalcommits.org/) with [Python Semantic Release](https://python-semantic-release.readthedocs.io/) for automated versioning and changelog generation.
 
-- `feat:` New feature
-- `fix:` Bug fix
-- `docs:` Documentation changes
-- `test:` Test changes
-- `refactor:` Code refactoring
-- `chore:` Build/tooling changes
+### Format
+
+```
+<type>: <subject>
+
+[optional body]
+
+[optional footer]
+```
+
+### Types
+
+- `feat:` New feature (triggers MINOR version bump)
+- `fix:` Bug fix (triggers PATCH version bump)
+- `docs:` Documentation changes only
+- `style:` Code style changes (formatting, missing semicolons, etc.)
+- `refactor:` Code refactoring without changing functionality
+- `perf:` Performance improvements (triggers PATCH version bump)
+- `test:` Adding or updating tests
+- `build:` Changes to build system or dependencies
+- `ci:` CI/CD configuration changes
+- `chore:` Other changes that don't modify src or test files
+- `revert:` Reverts a previous commit
+
+### Breaking Changes
+
+To trigger a MAJOR version bump, add `BREAKING CHANGE:` in the commit body or footer:
+
+```
+feat: change API authentication method
+
+BREAKING CHANGE: API now requires OAuth2 instead of API keys.
+All existing API keys will be invalidated.
+```
+
+Or use the `!` marker after the type:
+
+```
+feat!: change API authentication method
+```
+
+### Examples
+
+**Feature (minor version bump):**
+```bash
+git commit -m "feat: add support for Arbitrum chain"
+```
+
+**Bug fix (patch version bump):**
+```bash
+git commit -m "fix: handle null wallet address in get_balance"
+```
+
+**Performance improvement (patch version bump):**
+```bash
+git commit -m "perf: optimize wallet lookup by caching addresses"
+```
+
+**Breaking change (major version bump):**
+```bash
+git commit -m "feat!: redesign wallet creation API
+
+BREAKING CHANGE: PrivyWalletTool now requires chain_type parameter.
+The old auto-detection behavior has been removed."
+```
+
+**Documentation (no version bump):**
+```bash
+git commit -m "docs: update README with new chain examples"
+```
+
+### Multi-line Commits
+
+For more detailed commits, use the body and footer:
+
+```bash
+git commit -m "feat: add NFT transfer support
+
+Implements NFT transfer functionality using ERC-721 standard.
+Includes validation for token IDs and recipient addresses.
+Adds retry logic for failed transactions.
+
+Closes #123"
+```
+
+### Automated Release Process
+
+When commits are pushed to the `main` branch:
+
+1. **Python Semantic Release** analyzes commit messages
+2. Determines version bump based on commit types
+3. Updates version in `pyproject.toml` and `__init__.py`
+4. Generates/updates `CHANGELOG.md`
+5. Creates a git tag (e.g., `v0.2.0`)
+6. Publishes to PyPI
+7. Creates a GitHub Release
+
+### Best Practices
+
+- Keep the subject line under 50 characters
+- Use the imperative mood ("add" not "added" or "adds")
+- Don't end the subject line with a period
+- Separate subject from body with a blank line
+- Wrap body text at 72 characters
+- Use the body to explain *what* and *why*, not *how*
+- Reference issues and PRs in the footer
+
+### Commit Message Checklist
+
+Before committing, ensure:
+- [ ] Type matches the change (feat/fix/docs/etc.)
+- [ ] Subject is clear and concise
+- [ ] Breaking changes are marked with `!` or `BREAKING CHANGE:`
+- [ ] Related issues are referenced
+- [ ] Tests pass locally
 
 ## Adding New Chains
 
